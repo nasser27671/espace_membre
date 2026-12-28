@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $pdo->prepare('INSERT INTO connexion (user_id, connected_at) VALUES (?, NOW())')
             ->execute([$user['id']]);
 
-        header('Location: profil.php');
+        header('Location: profile.php');
         exit;
     }
 
