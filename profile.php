@@ -23,7 +23,7 @@ if (!$user) {
 
 $sql = "SELECT * FROM formations";
 $stmt = $pdo->query($sql);
-$formations = $stmt->fetchAll(PDO::FETCH_ASSOC); 
+$formations = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 ?>
 
@@ -42,16 +42,13 @@ $formations = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <form action="profile.php" method="POST">
 
         <label>Prénom</label>
-        <input type="text" name="name"
-            value="<?= htmlspecialchars($user['name']) ?>" required>
+        <input type="text" name="name" value="<?= htmlspecialchars($user['name']) ?>" required>
 
         <label>Nom</label>
-        <input type="text" name="last_name"
-            value="<?= htmlspecialchars($user['last_name']) ?>" required>
+        <input type="text" name="last_name" value="<?= htmlspecialchars($user['last_name']) ?>" required>
 
         <label>Email</label>
-        <input type="email" name="email"
-            value="<?= htmlspecialchars($user['email']) ?>" required>
+        <input type="email" name="email" value="<?= htmlspecialchars($user['email']) ?>" required>
 
         <label>Formation</label>
 
@@ -59,12 +56,11 @@ $formations = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
             <?php foreach ($formations as $formation): ?>
 
-                <option value="<?= $formation['id'] ?>"
-                    <?php
-                    if ($formation['id'] == $user['formation_id']) {
-                        echo "selected";
-                    }
-                    ?>>
+                <option value="<?= $formation['id'] ?>" <?php
+                  if ($formation['id'] == $user['formation_id']) {
+                      echo "selected";
+                  }
+                  ?>>
                     <?= htmlspecialchars($formation['name']) ?>
                 </option>
 
@@ -76,7 +72,7 @@ $formations = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     </form>
 
-    <a href="supprimer.php">Supprimer mon compte</a>
+    <a href="delete.php">Supprimer mon compte </a>
     <a href="logout.php">Se déconnecter</a>
 
 </body>
