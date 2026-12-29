@@ -33,47 +33,47 @@ $formations = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mon profil</title>
+    <title>Mon profil | Espace Membre</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<body class="w-[92%] max-w-xl mx-auto my-12 bg-white rounded-3xl shadow-2xl p-8 sm:p-10 font-sans antialiased">
+<body class="w-[92%] max-w-xl mx-auto my-12 bg-white rounded-3xl shadow-2xl border-t-4 border-indigo-600 p-8 sm:p-10 font-sans antialiased">
 
-    <h1 class="text-3xl font-bold text-slate-900 tracking-tight mb-8 pb-5 border-b border-slate-200">
+    <h1 class="text-3xl font-bold tracking-tight text-slate-900 mb-8 pb-6 border-b border-slate-200">
         Mon profil
     </h1>
 
     <form action="profile.php" method="POST" class="flex flex-col">
 
-        <label class="text-sm font-semibold text-slate-700 mb-2">
+        <label for="name" class="text-sm font-semibold text-slate-700 mb-2">
             Prénom
         </label>
 
-        <input type="text" name="name"
+        <input type="text" id="name" name="name"
             value="<?= htmlspecialchars($user['name']) ?>" required
             class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 mb-5 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 transition">
 
-        <label class="text-sm font-semibold text-slate-700 mb-2">
+        <label for="last_name" class="text-sm font-semibold text-slate-700 mb-2">
             Nom
         </label>
 
-        <input type="text" name="last_name"
+        <input type="text" id="last_name" name="last_name"
             value="<?= htmlspecialchars($user['last_name']) ?>" required
             class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 mb-5 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 transition">
 
-        <label class="text-sm font-semibold text-slate-700 mb-2">
+        <label for="email" class="text-sm font-semibold text-slate-700 mb-2">
             Email
         </label>
 
-        <input type="email" name="email"
+        <input type="email" id="email" name="email"
             value="<?= htmlspecialchars($user['email']) ?>" required
             class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 mb-5 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 transition">
 
-        <label class="text-sm font-semibold text-slate-700 mb-2">
+        <label for="formation_id" class="text-sm font-semibold text-slate-700 mb-2">
             Formation
         </label>
 
-        <select name="formation_id" required
+        <select id="formation_id" name="formation_id" required
             class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 mb-6 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 transition cursor-pointer">
 
             <?php foreach ($formations as $formation): ?>
@@ -111,4 +111,5 @@ $formations = $stmt->fetchAll(PDO::FETCH_ASSOC);
     </a>
 
 </body>
+
 </html>

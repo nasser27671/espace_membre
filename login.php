@@ -41,34 +41,36 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Connexion</title>
+    <title>Connexion | Espace Membre</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<body class="w-[92%] max-w-md mx-auto my-24 bg-white rounded-3xl shadow-2xl p-8 sm:p-10 font-sans antialiased">
+<body class="w-[92%] max-w-md mx-auto my-24 bg-white rounded-3xl shadow-2xl border-t-4 border-indigo-600 p-8 sm:p-10 font-sans antialiased">
 
-    <h1 class="text-3xl font-bold text-slate-900 tracking-tight mb-6">
+    <h1 class="text-3xl font-bold tracking-tight text-slate-900 mb-8">
         Se connecter
     </h1>
 
-    <p class="text-red-600 text-sm font-medium mb-4 empty:hidden">
-        <?= htmlspecialchars($error) ?>
-    </p>
+    <p class="text-red-600 text-sm font-medium mb-4 empty:hidden" role="alert"><?= htmlspecialchars($error) ?></p>
 
     <form method="POST" class="flex flex-col">
 
-        <label class="text-sm font-semibold text-slate-700 mb-2">
+        <label for="email" class="text-sm font-semibold text-slate-700 mb-2">
             Email
         </label>
 
-        <input type="email" name="email" required
+        <input type="email" id="email" name="email"
+            placeholder="nom@exemple.com"
+            autocomplete="email" required
             class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 mb-5 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 transition">
 
-        <label class="text-sm font-semibold text-slate-700 mb-2">
+        <label for="password" class="text-sm font-semibold text-slate-700 mb-2">
             Mot de passe
         </label>
 
-        <input type="password" name="password" required
+        <input type="password" id="password" name="password"
+            placeholder="Votre mot de passe"
+            autocomplete="current-password" required
             class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 mb-6 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 transition">
 
         <button type="submit"
@@ -78,5 +80,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     </form>
 
+    <p class="text-center text-sm text-slate-500 mt-8 pt-6 border-t border-slate-200">
+        Pas encore de compte ?
+        <a href="register.php"
+            class="text-indigo-600 hover:text-indigo-800 font-semibold">
+            Créer un compte
+        </a>
+    </p>
+
 </body>
+
 </html>
